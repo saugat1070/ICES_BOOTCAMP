@@ -1,12 +1,13 @@
 import { Router } from "express";
 import { createTodo, deleteTodo, getTodos, updateTodo } from "../controller/todo.controller.js";
+import { authMiddleware } from "../middleware/auth.middleware.js";
 const todoRoutes = Router();
 
 
 // base_url/todo/
-todoRoutes.post("/",createTodo)  // --> route_name + controller function
+todoRoutes.post("/",authMiddleware,createTodo)  // --> route_name + controller function
 // base_url/todo/
-todoRoutes.get("/",getTodos)  // --> route_name + controller function
+todoRoutes.get("/",authMiddleware,getTodos)  // --> route_name + controller function
 //base_url/todo/:id
 todoRoutes.patch("/:id",updateTodo)  // --> route_name + controller function
 // base_url/todo/:id

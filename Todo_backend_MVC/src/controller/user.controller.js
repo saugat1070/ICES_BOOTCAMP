@@ -1,6 +1,7 @@
 import bcrypt from "bcrypt";
 import jwt from "jsonwebtoken";
 import UserModel from "../models/user.model.js";
+import { Env } from "../config/env.config.js";
 /* 
 --> user create
   - user bata email,fullName,password line
@@ -69,12 +70,13 @@ export async function loginUser(req, res){
         return res.status(401).json({message: "Invalid password, please try again"});
     }
     const payload = {
-        id : user._id,
+        _id : user._id,
         email: user.email,
         fullName: user.fullName,
         role: user.role
     }
-    const token = jwt.sign(payload, "fkalhdfahdfkjadjfkhlklkdfk", {expiresIn: "3d"});
+    const token = jwt.sign(payload, Env.jwtSecretKey , {expiresIn: "3d"});
+
     return res.status(200).json({
         message: "Login successful",
         access_token: token
