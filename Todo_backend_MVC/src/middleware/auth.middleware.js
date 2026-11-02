@@ -30,6 +30,15 @@ export async function authMiddleware(req, res, next){
         return res.status(401).json({message: "Unauthorized, user not found"});
     }
 
+    // attach user to request object
+    req.user = {
+        _id: user._id,
+        email: user.email,
+        role: user.role
+    }  // password lai chai attach nagarne, security ko lagi
+
+    console.log("User attached to request: ", req.user);
+
     next();
 
 
