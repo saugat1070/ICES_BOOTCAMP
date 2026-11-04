@@ -4,7 +4,7 @@ import UserModel from "../models/user.model.js";
 // controller and middleware
 /* 
 
-- userle aafno header token pathaucha
+ - userle aafno header token pathaucha
  - token lai timle decrypt garchau
  - payload lai verify garchau (user chai hamro existing user ho ki nai vanera)
  - user chai valid user ho vane next() le agadi jana dincha, if valid haina vane k garcha teslai tei nira rokdincha
@@ -40,6 +40,5 @@ export async function authMiddleware(req, res, next){
     console.log("User attached to request: ", req.user);
 
     next();
-
 
 }

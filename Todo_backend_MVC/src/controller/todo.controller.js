@@ -14,7 +14,8 @@ export async function createTodo(req, res) {  // --> controller or handler funct
     // save the data to the database
     const todo = await TodoModel.create({
         title: updateTitle,
-        notes: data.notes
+        notes: data.notes,
+        userId: req.user._id
     })
 
     if(!todo){ // {} || null
@@ -25,6 +26,16 @@ export async function createTodo(req, res) {  // --> controller or handler funct
         message: "Todo created successfully",
         data: todo
     })
+}
+
+// populate garne 
+
+export async function getMyTodo(req, res) {
+    const todo = await TodoModel.find({userId: req.user._id}).populate("userId"); 
+   return res.status(200).json({
+    message: "Todo fetched successfully",
+    data: todo
+   })
 }
 
 export async function getTodos(req, res) {

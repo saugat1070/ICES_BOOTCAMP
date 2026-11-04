@@ -7,6 +7,11 @@ const todoSchema = new mongoose.Schema({
     },
     notes:{
         type: String,
+    },
+    userId: {
+        type: mongoose.Schema.Types.ObjectId,
+        ref: "user",
+        required: true
     }
 },{
     timestamps: true // --> createdAt and updatedAt fields will be automatically added to the schema
