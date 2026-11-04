@@ -39,7 +39,17 @@ export async function getMyTodo(req, res) {
 }
 
 export async function getTodos(req, res) {
-    const todo = await TodoModel.find(); // [{},{},{}] || []
+    console.log("Request data:", req.query); // {page: 1, perPage: 10}
+    // const {page, perPage} = req.query;
+    const page = req.query.page || 1; // default page = 1
+    const perPage = req.query.perPage || 10; // default perPage = 10
+    console.log("Page:", page, "Per Page:", perPage);
+
+    // offset calculate
+    const offset = (page - 1) * perPage;// perPage --> limit // error
+
+    const todo = await TodoModel.find().skip(offset).limit(perPage); // typeof offset and perPage chai --> number hunu parcha
+
     console.log("Request ID:", req["request-id"]);
    return res.status(200).json({
     message: "Todo fetched successfully",
